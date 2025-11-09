@@ -1,5 +1,5 @@
 # SDL-OpenGL-Renderer
-small openGL+SDL program written in C with the goal of building a fully functional physics engine.
+small openGL+SDL program written in C with the goal of building a fully functional physics engine in the future.
 # Compiling
 for windows you can run the batch script or this command:
 ```
