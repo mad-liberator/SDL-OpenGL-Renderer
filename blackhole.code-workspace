@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"sdl.h": "c",
+			"stdio.h": "c",
+			"stdbool.h": "c",
+			"render.h": "c",
+			"gl.h": "c"
+		}
+	}
+}
