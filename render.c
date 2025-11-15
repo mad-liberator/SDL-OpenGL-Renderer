@@ -1,13 +1,15 @@
 #include "render.h"
 #include <glad/gl.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 void render_draw(GLuint shader_program, GLuint vao) {
     glClear(GL_COLOR_BUFFER_BIT);   
 
     glUseProgram(shader_program);
     glBindVertexArray(vao);
-    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    //glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, 0);
     //unbind
     glBindVertexArray(0); 
 }
@@ -20,10 +22,12 @@ void setup_draw(GLuint* vbo, GLuint* vao, float vertices[], GLuint size_vertices
     glBindBuffer(GL_ARRAY_BUFFER, *vbo);
     //copying vertices
     glBufferData(GL_ARRAY_BUFFER, size_vertices, vertices, GL_STATIC_DRAW);
-    //setting up vertex attributes
-    glVertexAttribPointer(0 , 3, GL_FLOAT,GL_FALSE, 3*sizeof(float), (void*)0);
+    //setting up vertex attributes pos
+    glVertexAttribPointer(0 , 3, GL_FLOAT,GL_FALSE, 6*sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
-    
+    //color
+    glVertexAttribPointer(1, 3, GL_FLOAT,GL_FALSE, 6*sizeof(float), (void*)(3* sizeof(float)));
+    glEnableVertexAttribArray(1);    
 }
 
 void setup_elements_array_buffer(GLuint* ebo, GLuint indices[], GLuint size_indices){
@@ -37,12 +41,10 @@ GLuint vertex_shader_compiler(const char* source){
     int success;
     char infoLog[512];
     
-    //compiling shader
     vertex_shader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vertex_shader,1,&source,NULL);
     glCompileShader(vertex_shader);
 
-    //compile_errors
     glGetShaderiv(vertex_shader, GL_COMPILE_STATUS, &success);
     if(!success){
         glGetShaderInfoLog(vertex_shader, 512, NULL, infoLog);
@@ -56,12 +58,10 @@ GLuint fragment_shader_compiler(const char* source){
     int success;
     char infoLog[512];
     
-    //compiling shader
     fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragment_shader,1,&source,NULL);
     glCompileShader(fragment_shader);
 
-    //compile_errors
     glGetShaderiv(fragment_shader, GL_COMPILE_STATUS, &success);
     if(!success){
         glGetShaderInfoLog(fragment_shader, 512, NULL, infoLog);
@@ -91,4 +91,28 @@ GLuint create_shader_program(GLuint vertex_shader, GLuint fragment_shader){
     glDeleteShader(vertex_shader);
     glDeleteShader(fragment_shader);
     return shader_program;
+}
+
+char* read_shader_source(const char* fname){
+    FILE* file=fopen(fname,"rb");
+    
+    if (!file){
+        printf("ERROR: couldn't read shader source file");
+        return NULL;
+    }
+    
+    fseek(file, 0, SEEK_END);
+    long flength=ftell(file);
+    fseek(file, 0, SEEK_SET);
+
+    if (flength==0){
+        printf("ERROR: empty file");
+        return NULL;
+    }
+
+    char* source = (char*)malloc(flength + 1);
+    fread(source, 1, flength, file);
+    source[flength] = '\0';
+    fclose(file);
+    return source;
 }
