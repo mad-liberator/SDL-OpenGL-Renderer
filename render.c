@@ -8,9 +8,8 @@ void render_draw(GLuint shader_program, GLuint vao) {
 
     glUseProgram(shader_program);
     glBindVertexArray(vao);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
     //glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, 0);
-    //unbind
     glBindVertexArray(0); 
 }
 
@@ -23,11 +22,11 @@ void setup_draw(GLuint* vbo, GLuint* vao, float vertices[], GLuint size_vertices
     //copying vertices
     glBufferData(GL_ARRAY_BUFFER, size_vertices, vertices, GL_STATIC_DRAW);
     //setting up vertex attributes pos
-    glVertexAttribPointer(0 , 3, GL_FLOAT,GL_FALSE, 6*sizeof(float), (void*)0);
+    glVertexAttribPointer(0 , 2, GL_FLOAT,GL_FALSE, 2*sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
     //color
-    glVertexAttribPointer(1, 3, GL_FLOAT,GL_FALSE, 6*sizeof(float), (void*)(3* sizeof(float)));
-    glEnableVertexAttribArray(1);    
+    //glVertexAttribPointer(1, 2, GL_FLOAT,GL_FALSE, 4*sizeof(float), (void*)(2* sizeof(float)));
+    //glEnableVertexAttribArray(1);    
 }
 
 void setup_elements_array_buffer(GLuint* ebo, GLuint indices[], GLuint size_indices){
