@@ -4,6 +4,10 @@
 #include <stdlib.h>
 #include "render.h"
 
+struct circle{
+    float r;
+    float centerP;
+};
 
 float vertices[] = {
         -1.0f, -1.0f,

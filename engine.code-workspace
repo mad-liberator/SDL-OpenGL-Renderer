@@ -10,7 +10,8 @@
 			"stdio.h": "c",
 			"stdbool.h": "c",
 			"render.h": "c",
-			"gl.h": "c"
+			"gl.h": "c",
+			"stdlib.h": "c"
 		}
 	}
 }
