@@ -6,10 +6,13 @@
 
 
 float vertices[] = {
-    0.0f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,
-    0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,
-   -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f
-};
+        -1.0f, -1.0f,
+         1.0f, -1.0f,
+        -1.0f,  1.0f,
+        -1.0f,  1.0f,
+         1.0f, -1.0f,
+         1.0f,  1.0f
+    };
 
 int main(int argc, char *argv[]){
     SDL_Window* win;
@@ -34,7 +37,7 @@ int main(int argc, char *argv[]){
 
     SDL_Init(SDL_INIT_VIDEO);
 
-    win = SDL_CreateWindow("anti-WIN32", width, height, SDL_WINDOW_OPENGL );
+    win = SDL_CreateWindow("windows window", width, height, SDL_WINDOW_OPENGL );
     gl_context = SDL_GL_CreateContext(win);
     SDL_SetWindowResizable(win,true);
 
@@ -45,13 +48,20 @@ int main(int argc, char *argv[]){
     GLuint fshader = fragment_shader_compiler(fragment_shader_source);
     free(fragment_shader_source);
     GLuint sprogram = create_shader_program(fshader,vshader);
+
+
     setup_draw(&vbo, &vao, vertices, sizeof(vertices));
     //setup_elements_array_buffer(&ebo, indices, sizeof(indices));
 
     glBindBuffer(GL_ARRAY_BUFFER, 0); 
     glBindVertexArray(0);
     //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    glUseProgram(sprogram);
+
+    GLint rLoc = glGetUniformLocation(sprogram, "iResolution");
+    GLint tLoc = glGetUniformLocation(sprogram, "iTime");
     
+    SDL_GL_SetSwapInterval(1);
     while (running){
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT || (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)) {
@@ -62,7 +72,10 @@ int main(int argc, char *argv[]){
         glViewport(0, 0, width, height);
         glClearColor(0.106f, 0.592f, 0.922f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
-       
+        
+        glUniform2f(rLoc, (GLfloat)width, (GLfloat)height);
+        glUniform1f(tLoc, SDL_GetTicks()/1000.0f);
+        
         render_draw(sprogram,vao);
         SDL_GL_SwapWindow(win);
         SDL_Delay(16);
